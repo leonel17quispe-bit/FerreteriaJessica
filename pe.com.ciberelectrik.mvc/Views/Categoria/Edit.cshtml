@@ -1,0 +1,60 @@
+@model pe.com.ciberelectrik.mvc.Models.Categoria
+
+@{
+    ViewData["Title"] = "Actualizar Categoría";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+@*contenedor*@
+<div class="container mt-4">
+    @*inicio del card*@
+    <div class="card shadow border-0">
+        @*cabecera del card*@
+        <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">Actualizacion de Categorias</h4>
+        </div>
+        @*fin de la cabecera del card*@
+
+        @*inicio del body del card*@
+        <div class="card-body">
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+                @Html.HiddenFor(model => model.codigo)
+
+                <div class="mb-3">
+                    @Html.LabelFor(model => model.codigo, htmlAttributes: new { @class = "form-label fw-bold" })
+                    @Html.EditorFor(model => model.codigo, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(model => model.nombre, htmlAttributes: new { @class = "form-label fw-bold" })
+                    @Html.EditorFor(model => model.nombre, new { htmlAttributes = new { @class = "form-control", placeholder = "Ingrese el nombre de la categoría" } })
+                    @Html.ValidationMessageFor(model => model.nombre, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <button type="submit" class="btn btn-success">Actualizar Categoria</button>
+                    @Html.ActionLink("Regresar", "Index", null, new { @class = "btn btn-dark" })
+                </div>
+            }
+        </div>
+        @*fin del cuerpo del card*@
+
+        @*inicio del footer del card*@
+        <div class="card-footer text-muted text-center">
+            CiberElectrik - Categorias
+        </div>
+        @*fin del footer del card*@
+    </div>
+    @*fin del card*@
+</div>
+@*fin del contenedor*@
+
+@* seccion de scripts de validacion *@
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

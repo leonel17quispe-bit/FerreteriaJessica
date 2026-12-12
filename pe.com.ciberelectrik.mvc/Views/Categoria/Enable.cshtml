@@ -1,0 +1,63 @@
+﻿@model pe.com.ciberelectrik.mvc.Models.Categoria
+
+@{
+    ViewData["Title"] = "Habilitar Categoría";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+@*contenedor*@
+<div class="container mt-4">
+    @*inicio del card*@
+    <div class="card shadow border-0">
+        @*cabecera del card*@
+        <div class="card-header bg-warning text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">Habilitacion de Categorias</h4>
+        </div>
+        @*fin de la cabecera del card*@
+
+        @*inicio del body del card*@
+        <div class="card-body">
+            <div class="alert alert-warning">
+                ¿Estás seguro que deseas habilitar la categoria?
+            </div>
+
+            <div class="mb-3">
+                <div class="col-md-3">
+                    <strong>Código</strong>
+                </div>
+                <div class="col-md-9">
+                    @Model.codigo
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <div class="col-md-3">
+                    <strong>Nombre</strong>
+                </div>
+                <div class="col-md-9">
+                    @Model.nombre
+                </div>
+            </div>
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(model => model.codigo)
+
+                <div class="d-flex justify-content-between">
+                    <button type="submit" class="btn btn-warning">Habilitar Categoria</button>
+                    @Html.ActionLink("Regresar", "Index", null, new { @class = "btn btn-dark" })
+                </div>
+            }
+        </div>
+        @*fin del cuerpo del card*@
+
+        @*inicio del footer del card*@
+        <div class="card-footer text-muted text-center">
+            CiberElectrik - Categorias
+        </div>
+        @*fin del footer del card*@
+    </div>
+    @*fin del card*@
+</div>
+@*fin del contenedor*@

@@ -1,0 +1,100 @@
+﻿@model pe.com.ciberelectrik.mvc.Models.Producto
+
+@{
+    ViewData["Title"] = "Habilitar Producto";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+@*contenedor*@
+<div class="container mt-4">
+    @*inicio del card*@
+    <div class="card shadow border-0">
+        @*cabecera del card*@
+        <div class="card-header bg-warning text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">Habilitación de Productos</h4>
+        </div>
+        @*fin de la cabecera del card*@
+
+        @*inicio del body del card*@
+        <div class="card-body">
+            <div class="alert alert-warning">
+                ¿Estás seguro que deseas habilitar el producto? El producto quedará con estado <strong>Activo</strong>.
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <strong>Código</strong>
+                    <div>@Model.codigo</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Nombre</strong>
+                    <div>@Model.nombre</div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <strong>Descripción técnica</strong>
+                <div>@Model.descripcion</div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <strong>Precio de venta</strong>
+                    <div>S/ @Model.precio.ToString("0.00")</div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <strong>Stock actual</strong>
+                    <div>@Model.stockactual</div>
+                </div>
+
+                <div class="col-md-4 mb-3">
+                    <strong>Stock mínimo</strong>
+                    <div>@Model.stockminimo</div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <strong>Categoría</strong>
+                    <div>@Model.categoria?.nombre</div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <strong>Estado</strong>
+                    <div>
+                        @if (Model.estado == "Activo")
+                        {
+                            <span class="badge bg-success">Activo</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Inactivo</span>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(model => model.codigo)
+
+                <div class="d-flex justify-content-between">
+                    <button type="submit" class="btn btn-warning">Habilitar Producto</button>
+                    @Html.ActionLink("Regresar", "Index", null, new { @class = "btn btn-dark" })
+                </div>
+            }
+        </div>
+        @*fin del cuerpo del card*@
+
+        @*inicio del footer del card*@
+        <div class="card-footer text-muted text-center">
+            CiberElectrik - Productos
+        </div>
+        @*fin del footer del card*@
+    </div>
+    @*fin del card*@
+</div>
+@*fin del contenedor*@

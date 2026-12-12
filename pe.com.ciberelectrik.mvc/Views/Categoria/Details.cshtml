@@ -1,0 +1,64 @@
+@model pe.com.ciberelectrik.mvc.Models.Categoria
+
+@{
+    ViewData["Title"] = "Detalle de Categoría";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow border-0">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">Detalle de Categorias</h4>
+        </div>
+
+        <div class="card-body">
+            <div class="row mb-3">
+                <div class="col-md-3"><strong>@Html.DisplayNameFor(m => m.codigo)</strong></div>
+                <div class="col-md-9">@Model.codigo</div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-3"><strong>@Html.DisplayNameFor(m => m.nombre)</strong></div>
+                <div class="col-md-9">@Model.nombre</div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-md-3"><strong>@Html.DisplayNameFor(m => m.descripcion)</strong></div>
+                <div class="col-md-9">@Model.descripcion</div>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-3"><strong>@Html.DisplayNameFor(m => m.estado)</strong></div>
+                <div class="col-md-9">
+                    @if (Model.estado == "Activo")
+                    {
+                        <span class="badge bg-success">Activo</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Inactivo</span>
+                    }
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <div>
+                    @Html.ActionLink("Actualizar", "Edit", new { id = Model.codigo }, new { @class = "btn btn-success bi bi-pencil-square me-1" })
+                    @if (Model.estado == "Activo")
+                    {
+                        @Html.ActionLink("Eliminar", "Delete", new { id = Model.codigo }, new { @class = "btn btn-danger bi bi-trash me-1" })
+                    }
+                    else
+                    {
+                        @Html.ActionLink("Habilitar", "Enable", new { id = Model.codigo }, new { @class = "btn btn-warning bi bi-check-circle me-1" })
+                    }
+                </div>
+                @Html.ActionLink("Regresar", "Index", null, new { @class = "btn btn-dark" })
+            </div>
+        </div>
+
+        <div class="card-footer text-muted text-center">
+            CiberElectrik - Categorias
+        </div>
+    </div>
+</div>

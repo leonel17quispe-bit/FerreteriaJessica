@@ -1,0 +1,138 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CiberElectrik | @ViewData["Title"]</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    @* ===== Barra de menú oscura ===== *@
+    <header class="container">
+        <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-controller="Menu" asp-action="Index">CiberElectrik</a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown"
+                        aria-expanded="false" aria-label="Mostrar menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                    <ul class="navbar-nav me-auto">
+
+                        @* Inicio *@
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" asp-controller="Menu" asp-action="Index">Inicio</a>
+                        </li>
+
+                        @* Mantenimiento Simple: tablas sin relaciones *@
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                Mantenimiento Simple
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-controller="Categoria" asp-action="Index">Categoría</a></li>
+                                <li><a class="dropdown-item" asp-controller="MetodoPago" asp-action="Index">Método de Pago</a></li>
+                            </ul>
+                        </li>
+
+                        @* Mantenimiento Cruzado: tablas con llaves foráneas *@
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                Mantenimiento Cruzado
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-controller="Producto" asp-action="Index">Producto</a></li>
+                                <li><a class="dropdown-item" asp-controller="Cliente" asp-action="Index">Cliente</a></li>
+                                <li><a class="dropdown-item" asp-controller="Usuario" asp-action="Index">Usuario</a></li>
+                            </ul>
+                        </li>
+
+                        @* Proceso: ventas *@
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                Proceso
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-controller="Pedido" asp-action="Index">Pedido</a></li>
+                                <li><a class="dropdown-item" asp-controller="DetallePedido" asp-action="Index">Detalle de Pedido</a></li>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li><a class="dropdown-item" asp-controller="Pago" asp-action="Index">Pago</a></li>
+                                <li><a class="dropdown-item" asp-controller="ComprobantePago" asp-action="Index">Comprobante de Pago</a></li>
+                            </ul>
+                        </li>
+
+                        @* Inventario y control *@
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                Inventario y Control
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-controller="MovimientoInventario" asp-action="Index">Movimiento de Inventario</a></li>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li><a class="dropdown-item" asp-controller="AuditoriaSistema" asp-action="Index">Auditoría del Sistema</a></li>
+                            </ul>
+                        </li>
+
+                        @* Cuenta *@
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button"
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                Cuenta
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <h6 class="dropdown-header">Información de Sesión</h6>
+                                </li>
+                                <li>
+                                    <span class="dropdown-item-text text-nowrap">Empleado: @Context.Session.GetString("empleado")</span>
+                                </li>
+                                <li>
+                                    <span class="dropdown-item-text text-nowrap">Usuario: @Context.Session.GetString("usuario")</span>
+                                </li>
+                                <li>
+                                    <span class="dropdown-item-text text-nowrap">Rol: @Context.Session.GetString("rol")</span>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider" />
+                                </li>
+                                <li>
+                                    <a class="dropdown-item text-danger" asp-controller="Ingreso" asp-action="CerrarSesion">Cerrar Sesión</a>
+                                </li>
+                            </ul>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    @* ===== Cuerpo de la página ===== *@
+    <main class="container flex-grow-1 py-3">
+        @RenderBody()
+    </main>
+
+    @* ===== Pie de página oscuro ===== *@
+    <footer class="container bg-dark text-secondary text-center py-2 mt-auto">
+        <small>&copy; @DateTime.Now.Year - CiberElectrik</small>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

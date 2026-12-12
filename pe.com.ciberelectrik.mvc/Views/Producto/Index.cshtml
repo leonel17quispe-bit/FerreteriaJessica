@@ -1,0 +1,90 @@
+﻿@model IEnumerable<pe.com.ciberelectrik.mvc.Models.Producto>
+
+@{
+    ViewData["Title"] = "Listar Productos";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow border-0">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">Listado de Productos</h4>
+            @Html.ActionLink("Registrar Producto", "Create", null, new { @class = "btn btn-primary btn-sm bi bi-plus-circle-fill" })
+        </div>
+
+        <div class="card-body">
+            <div class="mb-3">
+                <span class="badge bg-secondary">
+                    Total de Registros: @Model.Count()
+                </span>
+                @if (Model.Any(p => p.stockactual <= p.stockminimo))
+                {
+                    <span class="badge bg-danger ms-1">
+                        Con stock bajo: @Model.Count(p => p.stockactual <= p.stockminimo)
+                    </span>
+                }
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>@Html.DisplayNameFor(model => model.nombre)</th>
+                            <th>Descripción</th>
+                            <th>@Html.DisplayNameFor(model => model.precio)</th>
+                            <th>@Html.DisplayNameFor(model => model.stockactual)</th>
+                            <th>@Html.DisplayNameFor(model => model.stockminimo)</th>
+                            <th>Categoría</th>
+                            <th>@Html.DisplayNameFor(model => model.estado)</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@Html.DisplayFor(modelItem => item.codigo)</td>
+                                <td>@Html.DisplayFor(modelItem => item.nombre)</td>
+                                <td class="text-truncate" style="max-width: 220px;" title="@item.descripcion">@item.descripcion</td>
+                                <td>@item.precio.ToString("N2")</td>
+                                <td>
+                                    @if (item.stockactual <= item.stockminimo)
+                                    {
+                                        <span class="badge bg-danger" title="Stock bajo: hay que reponer">@item.stockactual</span>
+                                    }
+                                    else
+                                    {
+                                        @item.stockactual
+                                    }
+                                </td>
+                                <td>@item.stockminimo</td>
+                                <td>@item.categoria?.nombre</td>
+                                <td>
+                                    @if (item.estado == "Activo")
+                                    {
+                                        <span class="badge bg-success">Activo</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">Inactivo</span>
+                                    }
+                                </td>
+                                <td class="text-center text-nowrap">
+                                    @Html.ActionLink("Actualizar", "Edit", new { id = item.codigo }, new { @class = "btn btn-success btn-sm bi bi-pencil-square me-1" })
+                                    @Html.ActionLink("Eliminar", "Delete", new { id = item.codigo }, new { @class = "btn btn-danger btn-sm bi bi-trash-fill me-1" })
+                                    @Html.ActionLink("Habilitar", "Enable", new { id = item.codigo }, new { @class = "btn btn-warning btn-sm bi bi-check-circle-fill me-1" })
+                                    @Html.ActionLink("Ver Detalle", "Details", new { id = item.codigo }, new { @class = "btn btn-dark btn-sm bi bi-eye-fill" })
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card-footer text-muted text-center">
+            CiberElectrik - Productos
+        </div>
+    </div>
+</div>

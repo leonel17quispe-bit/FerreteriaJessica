@@ -1,0 +1,101 @@
+@model pe.com.ciberelectrik.mvc.Models.Cliente
+
+@{
+    ViewData["Title"] = "Actualizar Cliente";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow border-0">
+        <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">Actualización de Clientes</h4>
+        </div>
+
+        <div class="card-body">
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+                @Html.HiddenFor(model => model.codigo)
+
+                <div class="row">
+                    <div class="col-md-2 mb-3">
+                        @Html.LabelFor(model => model.codigo, htmlAttributes: new { @class = "form-label fw-bold" })
+                        @Html.TextBoxFor(model => model.codigo, new { @class = "form-control", @readonly = "readonly" })
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        @Html.LabelFor(model => model.tipodocumento, "Tipo de Documento", new { @class = "form-label fw-bold" })
+                        @Html.DropDownListFor(model => model.tipodocumento,
+                            new SelectList(new[] { "DNI", "RUC", "CE", "Pasaporte" }),
+                            "-- Seleccione Tipo Doc. --", new { @class = "form-select" })
+                        @Html.ValidationMessageFor(model => model.tipodocumento, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(model => model.documento, htmlAttributes: new { @class = "form-label fw-bold" })
+                        @Html.TextBoxFor(model => model.documento, new { @class = "form-control", placeholder = "Número de documento", maxlength = "15" })
+                        @Html.ValidationMessageFor(model => model.documento, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(model => model.nombres, htmlAttributes: new { @class = "form-label fw-bold" })
+                        @Html.TextBoxFor(model => model.nombres, new { @class = "form-control", placeholder = "Ingrese la razón social o los nombres", maxlength = "150" })
+                        @Html.ValidationMessageFor(model => model.nombres, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(model => model.apellidos, htmlAttributes: new { @class = "form-label fw-bold" })
+                        @Html.TextBoxFor(model => model.apellidos, new { @class = "form-control", placeholder = "Ingrese los apellidos (opcional para empresas)", maxlength = "100" })
+                        @Html.ValidationMessageFor(model => model.apellidos, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(model => model.telefono, htmlAttributes: new { @class = "form-label fw-bold" })
+                        @Html.TextBoxFor(model => model.telefono, new { @class = "form-control", placeholder = "Número de teléfono o celular", maxlength = "20" })
+                        @Html.ValidationMessageFor(model => model.telefono, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(model => model.correo, htmlAttributes: new { @class = "form-label fw-bold" })
+                        @Html.TextBoxFor(model => model.correo, new { @class = "form-control", type = "email", placeholder = "correo@ejemplo.com", maxlength = "100" })
+                        @Html.ValidationMessageFor(model => model.correo, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(model => model.direccion, htmlAttributes: new { @class = "form-label fw-bold" })
+                    @Html.TextBoxFor(model => model.direccion, new { @class = "form-control", placeholder = "Ingrese la dirección completa", maxlength = "255" })
+                    @Html.ValidationMessageFor(model => model.direccion, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-4">
+                    @Html.LabelFor(model => model.estado, htmlAttributes: new { @class = "form-label fw-bold" })
+                    @Html.DropDownListFor(model => model.estado,
+                        new SelectList(new[] { "Activo", "Inactivo" }),
+                        new { @class = "form-select" })
+                    @Html.ValidationMessageFor(model => model.estado, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <button type="submit" class="btn btn-success">Actualizar Cliente</button>
+                    @Html.ActionLink("Regresar", "Index", null, new { @class = "btn btn-dark" })
+                </div>
+            }
+        </div>
+
+        <div class="card-footer text-muted text-center">
+            CiberElectrik - Clientes
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

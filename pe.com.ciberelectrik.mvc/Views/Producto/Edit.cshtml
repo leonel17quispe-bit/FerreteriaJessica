@@ -1,0 +1,113 @@
+@model pe.com.ciberelectrik.mvc.Models.Producto
+
+@{
+    ViewData["Title"] = "Actualizar Producto";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+@*contenedor*@
+<div class="container mt-4">
+    @*inicio del card*@
+    <div class="card shadow border-0">
+        @*cabecera del card*@
+        <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">Actualización de Productos</h4>
+        </div>
+        @*fin de la cabecera del card*@
+
+        @*inicio del body del card*@
+        <div class="card-body">
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+                @Html.HiddenFor(model => model.codigo)
+
+                <div class="row">
+                    @* Código (solo lectura) *@
+                    <div class="col-md-2 mb-3">
+                        @Html.LabelFor(model => model.codigo, "Código", new { @class = "form-label fw-bold" })
+                        @Html.TextBoxFor(model => model.codigo, new { @class = "form-control", @readonly = "readonly" })
+                    </div>
+
+                    @* Nombre *@
+                    <div class="col-md-10 mb-3">
+                        @Html.LabelFor(model => model.nombre, "Nombre del Producto", new { @class = "form-label fw-bold" })
+                        @Html.TextBoxFor(model => model.nombre, new { @class = "form-control", placeholder = "Ingrese el nombre del producto", maxlength = "100" })
+                        @Html.ValidationMessageFor(model => model.nombre, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="row">
+                    @* Precio *@
+                    <div class="col-md-4 mb-3">
+                        @Html.LabelFor(model => model.precio, "Precio (S/)", new { @class = "form-label fw-bold" })
+                        @Html.TextBoxFor(model => model.precio, new { @class = "form-control", type = "number", step = "0.01", min = "0", placeholder = "0.00" })
+                        @Html.ValidationMessageFor(model => model.precio, "", new { @class = "text-danger" })
+                    </div>
+
+                    @* Stock actual *@
+                    <div class="col-md-4 mb-3">
+                        @Html.LabelFor(model => model.stockactual, "Stock actual", new { @class = "form-label fw-bold" })
+                        @Html.TextBoxFor(model => model.stockactual, new { @class = "form-control", type = "number", min = "0", placeholder = "0" })
+                        @Html.ValidationMessageFor(model => model.stockactual, "", new { @class = "text-danger" })
+                    </div>
+
+                    @* Stock mínimo *@
+                    <div class="col-md-4 mb-3">
+                        @Html.LabelFor(model => model.stockminimo, "Stock mínimo", new { @class = "form-label fw-bold" })
+                        @Html.TextBoxFor(model => model.stockminimo, new { @class = "form-control", type = "number", min = "0", placeholder = "0" })
+                        @Html.ValidationMessageFor(model => model.stockminimo, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                @* Descripción técnica *@
+                <div class="mb-3">
+                    @Html.LabelFor(model => model.descripcion, "Descripción técnica", new { @class = "form-label fw-bold" })
+                    @Html.TextAreaFor(model => model.descripcion, new { @class = "form-control", rows = "3", placeholder = "Ingrese las características técnicas o descripción del producto (opcional)" })
+                    @Html.ValidationMessageFor(model => model.descripcion, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="row">
+                    @* Categoría (enlazado a ViewBag.codcat) *@
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(model => model.codcat, "Categoría", new { @class = "form-label fw-bold" })
+                        @Html.DropDownListFor(model => model.codcat, (SelectList)ViewBag.codcat, "-- Seleccione una Categoría --", new { @class = "form-select" })
+                        @Html.ValidationMessageFor(model => model.codcat, "", new { @class = "text-danger" })
+                    </div>
+
+                    @* Estado *@
+                    <div class="col-md-6 mb-3">
+                        @Html.LabelFor(model => model.estado, "Estado", new { @class = "form-label fw-bold" })
+                        @Html.DropDownListFor(model => model.estado,
+                            new SelectList(new[] { "Activo", "Inactivo" }),
+                            new { @class = "form-select" })
+                        @Html.ValidationMessageFor(model => model.estado, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                @* Botones *@
+                <div class="d-flex justify-content-between">
+                    <button type="submit" class="btn btn-success">Actualizar Producto</button>
+                    @Html.ActionLink("Regresar", "Index", null, new { @class = "btn btn-dark" })
+                </div>
+            }
+        </div>
+        @*fin del cuerpo del card*@
+
+        @*inicio del footer del card*@
+        <div class="card-footer text-muted text-center">
+            CiberElectrik - Productos
+        </div>
+        @*fin del footer del card*@
+    </div>
+    @*fin del card*@
+</div>
+@*fin del contenedor*@
+
+@* seccion de scripts de validacion *@
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

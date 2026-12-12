@@ -1,0 +1,75 @@
+@model IEnumerable<pe.com.ciberelectrik.mvc.Models.Cliente>
+
+@{
+    ViewData["Title"] = "Listar Cliente";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow border-0">
+        @* Cabecera con botón estilizado *@
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">Listado de Clientes</h4>
+            @Html.ActionLink("Registrar Cliente", "Create", null, new { @class = "btn btn-primary btn-sm" })
+        </div>
+
+        <div class="card-body">
+            <div class="mb-3">
+                <span class="badge bg-secondary">
+                    Total de Registros: @Model.Count()
+                </span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Cliente</th>
+                            <th class="text-nowrap">Tipo Doc.</th>
+                            <th>Documento</th>
+                            <th>Teléfono</th>
+                            <th>Correo</th>
+                            <th>Estado</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.codigo</td>
+                                <td class="text-nowrap">@item.nombres @item.apellidos</td>
+                                <td>@item.tipodocumento</td>
+                                <td>@item.documento</td>
+                                <td>@item.telefono</td>
+                                <td>@item.correo</td>
+                                <td>
+                                    @if (item.estado == "Activo")
+                                    {
+                                        <span class="badge bg-success">Activo</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">Inactivo</span>
+                                    }
+                                </td>
+                                @* text-nowrap evita que "Ver Detalle" baje a otra línea *@
+                                <td class="text-center text-nowrap">
+                                    @Html.ActionLink("Actualizar", "Edit", new { id = item.codigo }, new { @class = "btn btn-success btn-sm me-1" })
+                                    @Html.ActionLink("Eliminar", "Delete", new { id = item.codigo }, new { @class = "btn btn-danger btn-sm me-1" })
+                                    @Html.ActionLink("Habilitar", "Enable", new { id = item.codigo }, new { @class = "btn btn-warning btn-sm me-1" })
+                                    @Html.ActionLink("Ver Detalle", "Details", new { id = item.codigo }, new { @class = "btn btn-dark btn-sm" })
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card-footer text-muted text-center">
+            CiberElectrik - Clientes
+        </div>
+    </div>
+</div>

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>f7c6cd10-7559-47f5-a132-d9d4c775da65</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.14" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.14" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.9">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Views\AuditoriaSistema\" />
+    <Folder Include="Views\ComprobantePago\" />
+    <Folder Include="Views\DetallePedido\" />
+    <Folder Include="Views\MetodoPago\" />
+    <Folder Include="Views\MovimientoInventario\" />
+    <Folder Include="Views\Usuario\" />
+    <Folder Include="Views\Pedido\" />
+    <Folder Include="Views\Pago\" />
+  </ItemGroup>
+
+</Project>

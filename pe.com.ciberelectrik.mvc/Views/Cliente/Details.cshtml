@@ -1,0 +1,86 @@
+@model pe.com.ciberelectrik.mvc.Models.Cliente
+
+@{
+    ViewData["Title"] = "Detalle de Cliente";
+    Layout = "~/Views/Shared/_Layout2.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow border-0">
+        <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0">Detalle del Cliente</h4>
+        </div>
+
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <strong>Código</strong>
+                    <div>@Model.codigo</div>
+                </div>
+
+                <div class="col-md-8 mb-3">
+                    <strong>Cliente</strong>
+                    <div>@Model.nombres @Model.apellidos</div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <strong>Tipo de Documento</strong>
+                    <div>@Model.tipodocumento</div>
+                </div>
+
+                <div class="col-md-8 mb-3">
+                    <strong>Documento</strong>
+                    <div>@Model.documento</div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <strong>Dirección</strong>
+                <div>@Model.direccion</div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <strong>Teléfono</strong>
+                    <div>@Model.telefono</div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <strong>Correo</strong>
+                    <div>@Model.correo</div>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <strong>Estado</strong>
+                <div>
+                    @if (Model.estado == "Activo")
+                    {
+                        <span class="badge bg-success">Activo</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Inactivo</span>
+                    }
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between">
+                <div>
+                    @Html.ActionLink("Editar", "Edit", new { id = Model.codigo }, new { @class = "btn btn-success me-2" })
+                    @if (Model.estado != "Activo")
+                    {
+                        @Html.ActionLink("Habilitar", "Enable", new { id = Model.codigo }, new { @class = "btn btn-warning text-dark" })
+                    }
+                </div>
+                @Html.ActionLink("Regresar", "Index", null, new { @class = "btn btn-dark" })
+            </div>
+        </div>
+
+        <div class="card-footer text-muted text-center">
+            CiberElectrik - Clientes
+        </div>
+    </div>
+</div>
