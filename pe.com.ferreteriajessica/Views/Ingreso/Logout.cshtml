@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Cerrar sesión";
+}
+<div class="card border-0 shadow-sm mx-auto mt-4" style="max-width: 440px;">
+    <div class="card-body p-4">
+        <h1 class="h4">Cerrar sesión</h1>
+        <p>¿Desea salir del sistema?</p>
+        <form asp-controller="Ingreso" asp-action="Logout" method="post">
+            <button type="submit" class="btn btn-danger">Cerrar sesión</button>
+            <a asp-controller="Menu" asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>

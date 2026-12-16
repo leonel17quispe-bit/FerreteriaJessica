@@ -1,0 +1,121 @@
+@model pe.com.ferreteriajessica.Models.Cruzadas.Pedido
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    ViewData["Title"] = "Registrar Pedido";
+}
+
+<!-- Cabecera -->
+<div class="container-fluid d-flex flex-wrap align-items-center gap-3 nav-header bg-white p-3 rounded shadow-sm mb-4">
+    <h1 class="mb-0 me-auto fs-4 text-secondary">Registrar Nuevo Pedido</h1>
+
+    <a asp-controller="Pedido" asp-action="Index" class="btn btn-outline-secondary btn-sm border-0">
+        <i class="bi bi-list-task"></i> Listar
+    </a>
+
+    <div class="d-flex align-items-center gap-3 ps-3 pe-2 border-start">
+        <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-person-circle fs-3 text-dark"></i>
+            <span class="fw-bold text-dark" style="font-size: 0.9rem;">Default</span>
+        </div>
+        <a asp-controller="Ingreso" asp-action="Logout" class="btn btn-outline-danger btn-sm">
+            <i class="bi bi-box-arrow-right"></i> Salir
+        </a>
+    </div>
+</div>
+
+<!-- Formulario -->
+<div class="row justify-content-center mb-4">
+    <div class="col-md-10 col-lg-8">
+        <div class="card border-0 shadow-sm rounded-3">
+            <div class="card-header bg-dark text-white rounded-top-3 py-3">
+                <h5 class="mb-0"><i class="bi bi-cart-plus me-2"></i>Datos del Pedido</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-controller="Pedido" asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div asp-validation-summary="All" class="alert alert-danger mb-3"></div>
+                    }
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="id_cliente" class="form-label fw-semibold">Cliente</label>
+                            <select asp-for="id_cliente" asp-items="ViewBag.id_cliente" class="form-select" required>
+                                <option value="">-- Seleccione --</option>
+                            </select>
+                            <span asp-validation-for="id_cliente" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="id_metodo_pago" class="form-label fw-semibold">Método de Pago</label>
+                            <select asp-for="id_metodo_pago" asp-items="ViewBag.id_metodo_pago" class="form-select">
+                                <option value="">-- Seleccione --</option>
+                            </select>
+                            <span asp-validation-for="id_metodo_pago" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label asp-for="fechaPedido" class="form-label fw-semibold">Fecha del Pedido</label>
+                            <input asp-for="fechaPedido" type="datetime-local" class="form-control" required />
+                            <span asp-validation-for="fechaPedido" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="modalidadEntrega" class="form-label fw-semibold">Modalidad de Entrega</label>
+                            <select asp-for="modalidadEntrega" class="form-select" required>
+                                <option value="Recojo">Recojo en Tienda</option>
+                                <option value="Despacho">Despacho (Delivery)</option>
+                            </select>
+                            <span asp-validation-for="modalidadEntrega" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="direccionEntrega" class="form-label fw-semibold">Dirección de Entrega</label>
+                        <input asp-for="direccionEntrega" class="form-control" placeholder="Dirección de entrega..." />
+                        <span asp-validation-for="direccionEntrega" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label asp-for="montoTotal" class="form-label fw-semibold">Monto Total (S/)</label>
+                            <input asp-for="montoTotal" type="number" step="0.01" min="0" class="form-control" required />
+                            <span asp-validation-for="montoTotal" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="estadoPedido" class="form-label fw-semibold">Estado del Pago</label>
+                            <select asp-for="estadoPedido" class="form-select">
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="Pagado">Pagado</option>
+                            </select>
+                            <span asp-validation-for="estadoPedido" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="estado" class="form-label fw-semibold">Estado</label>
+                            <select asp-for="estado" class="form-select">
+                                <option value="Activo">Activo</option>
+                                <option value="Inactivo">Inactivo</option>
+                            </select>
+                            <span asp-validation-for="estado" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 border-top pt-3">
+                        <a asp-controller="Pedido" asp-action="Index" class="btn btn-outline-secondary px-4">Cancelar</a>
+                        <button type="submit" class="btn btn-primary px-4">Guardar Pedido</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

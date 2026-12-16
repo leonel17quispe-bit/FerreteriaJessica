@@ -1,0 +1,34 @@
+@model pe.com.ferreteriajessica.Models.Cruzadas.AuditoriaSistema
+
+@{
+    ViewData["Title"] = "Editar Auditoría";
+}
+
+<div class="container-fluid d-flex flex-wrap align-items-center gap-3 nav-header bg-white p-3 rounded shadow-sm mb-4">
+    <h1 class="mb-0 me-auto fs-4 text-secondary">Editar Auditoría</h1>
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm border-0"><i class="bi bi-list-task"></i> Listar</a>
+</div>
+
+<div class="row justify-content-center mb-4">
+    <div class="col-md-10 col-lg-8">
+        <div class="card border-0 shadow-sm rounded-3">
+            <div class="card-header bg-dark text-white rounded-top-3 py-3"><h5 class="mb-0"><i class="bi bi-shield-check me-2"></i>Datos de Auditoría</h5></div>
+            <div class="card-body p-4">
+                <form asp-action="Edit" asp-route-id="@Model.codigo" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3"></div>
+                    <input type="hidden" asp-for="codigo" />
+                    <div class="mb-3"><label asp-for="tablaModificada" class="form-label fw-semibold"></label><input asp-for="tablaModificada" class="form-control" /><span asp-validation-for="tablaModificada" class="text-danger small"></span></div>
+                    <div class="mb-3"><label asp-for="operacion" class="form-label fw-semibold"></label><input asp-for="operacion" class="form-control" /><span asp-validation-for="operacion" class="text-danger small"></span></div>
+                    <div class="mb-3"><label asp-for="descripcionCambio" class="form-label fw-semibold"></label><textarea asp-for="descripcionCambio" class="form-control" rows="3"></textarea><span asp-validation-for="descripcionCambio" class="text-danger small"></span></div>
+                    <div class="row mb-3">
+                        <div class="col-md-6"><label asp-for="fechaRegistro" class="form-label fw-semibold"></label><input asp-for="fechaRegistro" type="datetime-local" class="form-control" /><span asp-validation-for="fechaRegistro" class="text-danger small"></span></div>
+                        <div class="col-md-6"><label asp-for="id_usuario" class="form-label fw-semibold">Usuario</label><select asp-for="id_usuario" asp-items="ViewBag.id_usuario" class="form-select"><option value="">-- Sin usuario --</option></select><span asp-validation-for="id_usuario" class="text-danger small"></span></div>
+                    </div>
+                    <div class="d-flex justify-content-end gap-2 border-top pt-3"><a asp-action="Index" class="btn btn-outline-secondary px-4">Cancelar</a><button type="submit" class="btn btn-success px-4">Guardar cambios</button></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts { @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); } }

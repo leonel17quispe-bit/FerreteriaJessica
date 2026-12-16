@@ -1,0 +1,99 @@
+@model pe.com.ferreteriajessica.Models.simples.Cliente
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    ViewData["Title"] = "Deshabilitar Cliente";
+    var esDni = string.Equals(Model.tipoDocumento, "DNI", StringComparison.OrdinalIgnoreCase);
+    var esActivo = string.Equals(Model.estado, "Activo", StringComparison.OrdinalIgnoreCase);
+}
+
+<!-- Cabecera -->
+<div class="container-fluid d-flex flex-wrap align-items-center gap-3 nav-header bg-white p-3 rounded shadow-sm mb-4">
+    <h1 class="mb-0 me-auto fs-4 text-secondary">Deshabilitar Cliente</h1>
+
+    <a asp-controller="Cliente" asp-action="Index" class="btn btn-outline-secondary btn-sm border-0">
+        <i class="bi bi-list-task"></i> Listar Clientes
+    </a>
+
+    <div class="d-flex align-items-center gap-3 ps-3 pe-2 border-start">
+        <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-person-circle fs-3 text-dark"></i>
+            <div class="d-flex flex-column text-start text-truncate" style="max-width: 200px;">
+                <span class="fw-bold text-dark text-truncate" style="font-size: 0.9rem;">
+                    default
+                </span>
+            </div>
+        </div>
+        <a asp-controller="Ingreso" asp-action="Logout"
+           class="btn btn-outline-danger btn-sm d-flex align-items-center gap-1"
+           title="Cerrar Sesión">
+            <i class="bi bi-box-arrow-right"></i> <span class="d-none d-md-inline">Salir</span>
+        </a>
+    </div>
+</div>
+
+<!-- Detalle del Cliente a Desactivar -->
+<div class="custom-table-container mb-4">
+    <div class="alert alert-warning d-flex align-items-center gap-2 shadow-sm rounded-3" role="alert">
+        <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+        <div>
+            ¿Confirma que desea marcar este cliente como <strong>Inactivo</strong>? Podrá volver a habilitarlo posteriormente desde la opción Habilitar Cliente.
+        </div>
+    </div>
+
+    <div class="table-responsive shadow-sm rounded-3 bg-white mb-4">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col" class="py-3 px-4">ID</th>
+                    <th scope="col" class="py-3">Documento</th>
+                    <th scope="col" class="py-3">Cliente</th>
+                    <th scope="col" class="py-3">Contacto</th>
+                    <th scope="col" class="py-3">Dirección</th>
+                    <th scope="col" class="py-3 text-center">Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="px-4 fw-bold text-secondary">@Model.codigo</td>
+                    <td>
+                        <span class="badge border mb-1 @(esDni ? "bg-info-subtle text-info border-info" : "bg-primary-subtle text-primary border-primary")">
+                            @Model.tipoDocumento
+                        </span><br />
+                        <span class="fw-bold text-dark">@Model.numeroDocumento</span>
+                    </td>
+                    <td>
+                        <span class="fw-semibold text-dark">@Model.razonSocialNombres</span>
+                        @if (!string.IsNullOrWhiteSpace(Model.apellidos))
+                        {
+                            <br />
+                            <small class="text-muted">@Model.apellidos</small>
+                        }
+                    </td>
+                    <td>
+                        <i class="bi bi-envelope-at text-primary"></i> <span class="small">@Model.correoElectronico</span><br />
+                        <i class="bi bi-phone text-success"></i> <span class="small">@Model.telefono</span>
+                    </td>
+                    <td class="text-muted small">@Model.direccionPrincipal</td>
+                    <td class="text-center">
+                        <span class="badge rounded-pill px-3 py-2 border @(esActivo ? "bg-success-subtle text-success border-success" : "bg-danger-subtle text-danger border-danger")">
+                            @Model.estado
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <form asp-controller="Cliente" asp-action="Delete" asp-route-id="@Model.codigo" method="post" class="d-flex justify-content-end gap-2">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.codigo" />
+        <a asp-controller="Cliente" asp-action="Index" class="btn btn-outline-secondary rounded-pill px-4">
+            Cancelar
+        </a>
+        <button type="submit" class="btn btn-danger rounded-pill px-4">
+            <i class="bi bi-trash"></i> Confirmar Eliminación
+        </button>
+    </form>
+</div>

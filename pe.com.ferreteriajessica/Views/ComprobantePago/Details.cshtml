@@ -1,0 +1,117 @@
+@model pe.com.ferreteriajessica.Models.Cruzadas.ComprobantePago
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    ViewData["Title"] = "Detalle de Comprobante";
+    var esFactura = string.Equals(Model.tipoComprobante, "Factura", StringComparison.OrdinalIgnoreCase);
+}
+
+<!-- Cabecera Unificada -->
+<div class="container-fluid d-flex flex-wrap align-items-center gap-3 nav-header bg-white p-3 rounded shadow-sm mb-4">
+    <h1 class="mb-0 me-auto fs-4 text-secondary">Detalle de Comprobante</h1>
+
+    <a asp-controller="ComprobantePago" asp-action="Index" class="btn btn-outline-secondary btn-sm border-0">
+        <i class="bi bi-list-task"></i> Historial de Comprobantes
+    </a>
+
+    <!-- Tarjeta de Usuario con Botón de Salir -->
+        <div class="d-flex align-items-center gap-3 ps-3 pe-2 border-start">
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-person-circle fs-3 text-dark"></i>
+                <div class="d-flex flex-column text-start text-truncate" style="max-width: 200px;">
+                    <span class="fw-bold text-dark text-truncate" style="font-size: 0.9rem;">
+                        Default
+                    </span>
+                    <span class="text-success small d-flex align-items-center gap-1"
+                          style="font-size: 0.75rem; font-weight: 600;">
+                        <span class="d-inline-block rounded-circle bg-success" style="width: 7px; height: 7px;"></span>
+                        En línea
+                    </span>
+                </div>
+            </div>
+            <a asp-controller="Ingreso" asp-action="Logout"
+               class="btn btn-outline-danger btn-sm d-flex align-items-center gap-1"
+               title="Cerrar Sesión">
+                <i class="bi bi-box-arrow-right"></i> <span class="d-none d-md-inline">Salir</span>
+            </a>
+        </div>
+</div>
+
+<!-- Tarjeta de Detalle del Comprobante -->
+<div class="row justify-content-center mb-4">
+    <div class="col-md-10 col-lg-8">
+        <div class="card border-0 shadow-sm rounded-3">
+            <div class="card-header bg-dark text-white rounded-top-3 py-3 d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">
+                    <i class="bi bi-receipt-cutoff me-2"></i>Comprobante #@Model.codigo
+                </h5>
+                <span class="badge rounded-pill px-3 py-2 border @(esFactura ? "bg-primary-subtle text-primary border-primary" : "bg-info-subtle text-info border-info")">
+                    @Model.tipoComprobante
+                </span>
+            </div>
+
+            <div class="card-body p-4">
+                <!-- Datos Principales -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded border h-100">
+                            <span class="text-muted small d-block mb-1">N° Documento</span>
+                            <span class="fw-bold text-dark fs-5">@($"{Model.numeroSerie}-{Model.numeroCorrelativo}")</span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded border h-100">
+                            <span class="text-muted small d-block mb-1">Comprobante</span>
+                            <span class="fw-bold text-secondary fs-5">Pedido N° @Model.codigo</span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <div class="p-3 bg-light rounded border h-100">
+                            <span class="text-muted small d-block mb-1">Fecha de Emisión</span>
+                            <span class="fw-semibold text-dark">@Model.fechaEmision.ToString("dd/MM/yyyy HH:mm")</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desglose Económico -->
+                <div class="table-responsive rounded-3 border mb-4">
+                    <table class="table align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col" class="py-2 px-3 text-secondary">Concepto</th>
+                                <th scope="col" class="py-2 px-3 text-end text-secondary">Importe</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="px-3 text-muted">Subtotal (Base Imponible)</td>
+                                <td class="px-3 text-end text-dark">S/. @((Model.totalFacturado - Model.igv).ToString("N2"))</td>
+                            </tr>
+                            <tr>
+                                <td class="px-3 text-muted">IGV</td>
+                                <td class="px-3 text-end text-dark">S/. @Model.igv.ToString("N2")</td>
+                            </tr>
+                            <tr class="table-light">
+                                <td class="px-3 fw-bold text-dark">Total Facturado</td>
+                                <td class="px-3 text-end fw-bold text-success fs-5">S/. @Model.totalFacturado.ToString("N2")</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Botones de Navegación -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 border-top pt-3">
+                    <div class="d-flex gap-2">
+                        <a asp-controller="ComprobantePago" asp-action="Index"
+                           class="btn btn-outline-secondary rounded-pill px-4">
+                            <i class="bi bi-arrow-left me-1"></i> Volver al Listado
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,125 @@
+@model IEnumerable<pe.com.ferreteriajessica.Models.Cruzadas.Pedido>
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    ViewData["Title"] = "Historial de Pedidos";
+}
+
+<div class="container-fluid d-flex flex-wrap align-items-center gap-3 nav-header">
+    <h1 class="mb-0 me-auto">Historial de Pedidos</h1>
+
+    <a asp-controller="Pedido" asp-action="Create" class="link btn btn-outline-primary btn-sm border-0">
+        <i class="bi bi-cart-plus"></i> Nuevo Pedido
+    </a>
+
+    <!-- Tarjeta de Usuario con Botón de Salir -->
+        <div class="d-flex align-items-center gap-3 ps-3 pe-2 border-start">
+            <div class="d-flex align-items-center gap-2">
+                <i class="bi bi-person-circle fs-3 text-dark"></i>
+                <div class="d-flex flex-column text-start text-truncate" style="max-width: 200px;">
+                    <span class="fw-bold text-dark text-truncate" style="font-size: 0.9rem;">
+                        default
+                    </span>
+                    <span class="text-success small d-flex align-items-center gap-1"
+                          style="font-size: 0.75rem; font-weight: 600;">
+                        <span class="d-inline-block rounded-circle bg-success" style="width: 7px; height: 7px;"></span>
+                        En línea
+                    </span>
+                </div>
+            </div>
+            <a asp-controller="Ingreso" asp-action="Logout"
+               class="btn btn-outline-danger btn-sm d-flex align-items-center gap-1"
+               title="Cerrar Sesión">
+                <i class="bi bi-box-arrow-right"></i> <span class="d-none d-md-inline">Salir</span>
+            </a>
+        </div>
+</div>
+
+<div class="custom-table-container mb-4 flex-grow-1 mt-3">
+    <div class="table-responsive shadow-sm rounded-3 bg-white">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col" class="py-3 px-4">N° Pedido</th>
+                    <th scope="col" class="py-3">Cliente</th>
+                    <th scope="col" class="py-3">Fecha</th>
+                    <th scope="col" class="py-3">Vendedor</th>
+                    <th scope="col" class="py-3 text-center">Total (S/.)</th>
+                    <th scope="col" class="py-3 text-center">Pago</th>
+                    <th scope="col" class="py-3 text-center">Estado</th>
+                    <th scope="col" class="py-3 text-center">Opciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        var nombreCliente = item.cliente?.razonSocialNombres ?? $"Cliente #{item.id_cliente}";
+                        var nombreVendedor = item.usuario != null
+                            ? (item.usuario.nombreEmpleado ?? item.usuario.nombreEmpleado ?? $"Usuario #{item.id_usuario}")
+                            : $"Usuario #{item.id_usuario}";
+                        var esPagado = string.Equals(item.estadoPedido, "Pagado", StringComparison.OrdinalIgnoreCase);
+                        var esActivo = string.Equals(item.estado, "Activo", StringComparison.OrdinalIgnoreCase);
+                        var esInactivo = string.Equals(item.estado, "Inactivo", StringComparison.OrdinalIgnoreCase);
+
+                        <tr>
+                            <th scope="row" class="fw-bold text-secondary px-4">@item.codigo</th>
+                            <td class="fw-semibold text-dark">@nombreCliente</td>
+                            <td class="text-muted">@item.fechaPedido.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td class="text-muted">@nombreVendedor</td>
+                            <td class="text-center fw-bold text-primary">@item.montoTotal.ToString("N2")</td>
+
+                            <!-- Estado de Pago (Pendiente / Pagado) -->
+                            <td class="text-center">
+                                <span class="badge rounded-pill px-3 py-2 border @(esPagado ? "bg-success-subtle text-success border-success" : "bg-warning-subtle text-warning border-warning")">
+                                    @item.estadoPedido
+                                </span>
+                            </td>
+
+                            <!-- Estado Lógico (Activo / Inactivo) -->
+                            <td class="text-center">
+                                <span class="badge bg-secondary rounded-pill">@item.estado</span>
+                            </td>
+
+                            <td class="text-center">
+                                <div class="d-flex gap-1 justify-content-center">
+                                    <!-- 1. Botón Ver Detalles (Siempre activo) -->
+                                    <a asp-controller="Pedido" asp-action="Details" asp-route-id="@item.codigo"
+                                       class="btn btn-sm btn-outline-info px-3 rounded-pill">
+                                        <i class="bi bi-eye"></i> Detalles
+                                    </a>
+
+                                    <!-- 2. Botón Habilitar (Se bloquea si el pedido ya está Activo) -->
+                                    <a asp-controller="Pedido" asp-action="Enable" asp-route-id="@item.codigo"
+                                       class="btn btn-sm btn-outline-success px-3 rounded-pill @(esActivo ? "disabled" : "")"
+                                       aria-disabled="@(esActivo ? "true" : null)"
+                                       onclick="return confirm('¿Está seguro que desea restaurar (habilitar) este pedido?');">
+                                        <i class="bi bi-check-circle"></i> Habilitar
+                                    </a>
+
+                                    <!-- 3. Botón Anular (Se bloquea si el pedido ya está Inactivo) -->
+                                    <a asp-controller="Pedido" asp-action="Delete" asp-route-id="@item.codigo"
+                                       class="btn btn-sm btn-outline-danger px-3 rounded-pill @(esInactivo ? "disabled" : "")"
+                                       aria-disabled="@(esInactivo ? "true" : null)"
+                                       onclick="return confirm('¿Está seguro que desea anular este pedido?');">
+                                        <i class="bi bi-x-circle"></i> Anular
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="8" class="text-center py-4 text-muted">
+                            No hay pedidos registrados.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

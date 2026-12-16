@@ -1,0 +1,69 @@
+@model pe.com.ferreteriajessica.Models.Cruzadas.ComprobantePago
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>ComprobantePago</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="codigo" />
+            <div class="form-group">
+                <label asp-for="tipoComprobante" class="control-label"></label>
+                <input asp-for="tipoComprobante" class="form-control" />
+                <span asp-validation-for="tipoComprobante" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="numeroSerie" class="control-label"></label>
+                <input asp-for="numeroSerie" class="form-control" />
+                <span asp-validation-for="numeroSerie" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="numeroCorrelativo" class="control-label"></label>
+                <input asp-for="numeroCorrelativo" class="form-control" />
+                <span asp-validation-for="numeroCorrelativo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="fechaEmision" class="control-label"></label>
+                <input asp-for="fechaEmision" class="form-control" />
+                <span asp-validation-for="fechaEmision" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="igv" class="control-label"></label>
+                <input asp-for="igv" class="form-control" />
+                <span asp-validation-for="igv" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="totalFacturado" class="control-label"></label>
+                <input asp-for="totalFacturado" class="form-control" />
+                <span asp-validation-for="totalFacturado" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="id_pedido" class="control-label"></label>
+                <input asp-for="id_pedido" class="form-control" />
+                <span asp-validation-for="id_pedido" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="pedido" class="control-label"></label>
+                <input asp-for="pedido" class="form-control" />
+                <span asp-validation-for="pedido" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

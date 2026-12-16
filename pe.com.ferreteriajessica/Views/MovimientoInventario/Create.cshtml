@@ -1,0 +1,72 @@
+@model pe.com.ferreteriajessica.Models.Cruzadas.MovimientoInventario
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>MovimientoInventario</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="tipoMovimiento" class="control-label"></label>
+                <input asp-for="tipoMovimiento" class="form-control" />
+                <span asp-validation-for="tipoMovimiento" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="cantidad" class="control-label"></label>
+                <input asp-for="cantidad" class="form-control" />
+                <span asp-validation-for="cantidad" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="fechaMovimiento" class="control-label"></label>
+                <input asp-for="fechaMovimiento" class="form-control" />
+                <span asp-validation-for="fechaMovimiento" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="justificacion" class="control-label"></label>
+                <input asp-for="justificacion" class="form-control" />
+                <span asp-validation-for="justificacion" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="id_producto" class="control-label"></label>
+                <input asp-for="id_producto" class="form-control" />
+                <span asp-validation-for="id_producto" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="producto" class="control-label"></label>
+                <input asp-for="producto" class="form-control" />
+                <span asp-validation-for="producto" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="id_usuario" class="control-label"></label>
+                <input asp-for="id_usuario" class="form-control" />
+                <span asp-validation-for="id_usuario" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="usuario" class="control-label"></label>
+                <input asp-for="usuario" class="form-control" />
+                <span asp-validation-for="usuario" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
